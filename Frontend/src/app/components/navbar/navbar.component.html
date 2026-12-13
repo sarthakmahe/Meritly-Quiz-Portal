@@ -1,0 +1,31 @@
+<mat-toolbar class="site-toolbar">
+  <div class="toolbar-content">
+    <button *ngIf="showMenu" (click)="toggleSidebar()" mat-icon-button aria-label="Toggle navigation">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+  <a class="brand" routerLink="/">meritly<span>•</span></a>
+  <span *ngIf="isLoggedIn" class="welcome-message">Welcome, {{login.getUser().username}}</span>
+  <span class="example-spacer"></span>
+
+  <a *ngIf="!isLoggedIn" routerLink="/login" class="nav-link">Sign in</a>
+  <a *ngIf="!isLoggedIn" routerLink="/signup" class="nav-link nav-link--strong">Create account</a>
+
+  <a *ngIf="isLoggedIn" [routerLink]="dashboardLink" mat-icon-button
+    class="header-action" aria-label="Open dashboard" matTooltip="Dashboard">
+    <mat-icon>space_dashboard</mat-icon>
+  </a>
+
+  <a *ngIf="profileLink" [routerLink]="profileLink" mat-icon-button
+    class="header-action" aria-label="Open profile" matTooltip="Profile">
+    <mat-icon>account_circle</mat-icon>
+  </a>
+
+    <button mat-icon-button
+      (click)="logout()"
+      *ngIf="isLoggedIn"
+      class="example-icon" aria-label="Log out">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

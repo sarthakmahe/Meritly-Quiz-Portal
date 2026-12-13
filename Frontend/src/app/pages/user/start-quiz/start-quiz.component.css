@@ -1,0 +1,34 @@
+.answer-review { margin-top: 24px; }
+
+.answer-review__header { margin-bottom: 14px; }
+.answer-review__header p { color: #365cff; font-size: 10px; font-weight: 800; letter-spacing: .14em; margin: 0 0 5px; }
+.answer-review__header h2 { color: var(--merit-ink); font-size: 22px; margin: 0; }
+
+.review-question {
+  background: var(--merit-card);
+  border: 1px solid var(--merit-line);
+  border-left: 4px solid #e87a73;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 20px;
+  position: relative;
+}
+
+.review-question--correct { border-left-color: #42b997; }
+.review-question__status { color: var(--merit-copy); font-size: 12px; font-weight: 700; position: absolute; right: 18px; top: 18px; }
+.review-question--correct .review-question__status { color: #279578; }
+.review-question__number { color: var(--merit-copy); font-size: 12px; font-weight: 700; margin: 0 0 8px; }
+.review-question__text { color: var(--merit-ink); font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 16px; padding-right: 72px; }
+
+.review-answer { border-radius: 8px; display: flex; gap: 10px; margin-top: 7px; padding: 10px 12px; }
+.review-answer span { color: var(--merit-copy); font-size: 12px; min-width: 110px; }
+.review-answer strong { color: var(--merit-ink); font-size: 13px; }
+.review-answer--selected { background: color-mix(in srgb, var(--merit-blue) 8%, transparent); }
+.review-answer--correct { background: rgba(66, 185, 151, .13); }
+
+@media (max-width: 600px) {
+  .review-question { padding: 17px; }
+  .review-question__text { padding-right: 0; }
+  .review-question__status { position: static; margin-bottom: 9px; }
+  .review-answer { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

@@ -1,0 +1,52 @@
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <mat-card class="mat-card">
+            <mat-card-header>
+                <div class="container text-center">
+                    <h2 class="theme-text">You Have Already Attempted This Quiz!!</h2>
+                <mat-card-title>
+                  <h2 class="theme-text">Quiz Result</h2>
+                </mat-card-title> </div>
+            </mat-card-header>
+            <mat-card-content style="text-align: center;">
+                <h2 class="theme-text">Marks Obtained: {{result.marksGot}}</h2>
+                <br/>
+                <h2 class="theme-text">Number Of Correct Answers Given: {{result.correctAnswers}}</h2>
+                <br/>
+                <h2 class="theme-text">Number Of Questions Attempted: {{result.attempted}}</h2>
+                <br/>
+
+            </mat-card-content>
+            <mat-card-actions>
+                <div class="container text-center">
+                <button  routerLink="/userDashboard/0"  mat-button color="warn">Home</button>
+
+            </div>
+            </mat-card-actions>
+        </mat-card>
+
+        <section class="answer-review" *ngIf="review.length; else legacyAttempt">
+            <header class="answer-review__header">
+                <p>ANSWER REVIEW</p>
+                <h2>Question-by-question results</h2>
+            </header>
+            <article class="review-question" *ngFor="let item of review; let i = index" [class.review-question--correct]="item.isCorrect" [class.review-question--incorrect]="!item.isCorrect">
+                <div class="review-question__status">{{ item.isCorrect ? 'Correct' : 'Review' }}</div>
+                <p class="review-question__number">Question {{ i + 1 }}</p>
+                <div class="review-question__text" [innerHTML]="item.content"></div>
+                <div class="review-answer review-answer--selected">
+                    <span>Your answer</span>
+                    <strong>{{ item.selectedAnswer || 'Not answered' }}</strong>
+                </div>
+                <div class="review-answer review-answer--correct">
+                    <span>Correct answer</span>
+                    <strong>{{ item.correctAnswer }}</strong>
+                </div>
+            </article>
+        </section>
+
+        <ng-template #legacyAttempt>
+            <p class="legacy-attempt">Answer-by-answer details were not stored for this earlier attempt. New quiz attempts will include a full answer review.</p>
+        </ng-template>
+    </div>
+</div>

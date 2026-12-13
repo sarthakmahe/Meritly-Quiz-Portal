@@ -1,0 +1,56 @@
+
+# ==============================
+# Java
+# ==============================
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Maven build output
+target/
+
+# ==============================
+# Angular / Node.js
+# ==============================
+node_modules/
+dist/
+.angular/
+coverage/
+.npm/
+
+# ==============================
+# Environment and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# Local Spring configuration
+application-local.properties
+application-secret.properties
+
+# Private keys and certificates
+*.pem
+*.key
+
+# ==============================
+# IDE files
+# ==============================
+.idea/
+*.iml
+.settings/
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.bak
+*.swp

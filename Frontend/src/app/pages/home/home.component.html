@@ -1,0 +1,91 @@
+<div class="product-landing" [class.theme-dark]="themeService.themeSignal() === 'dark'">
+  <app-navbar></app-navbar>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MERITLY QUIZ PORTAL</p>
+        <h1>Quizzes that are simple to create and clear to take.</h1>
+        <p class="hero-summary">
+          Meritly helps educators organise quizzes and questions, while students can take published quizzes and review their results.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" routerLink="/signup">Create an account <span>→</span></a>
+          <a class="button button-secondary" routerLink="/login">Sign in</a>
+        </div>
+      </div>
+
+      <section class="capability-panel" aria-label="Available features">
+        <div class="capability-panel__top">
+          <span class="panel-dot"></span>
+          <p>AVAILABLE IN MERITLY</p>
+        </div>
+        <div class="capability-list">
+          <article>
+            <span>01</span>
+            <div><h2>Organise quizzes</h2><p>Create categories, add quizzes, and publish them when ready.</p></div>
+          </article>
+          <article>
+            <span>02</span>
+            <div><h2>Build questions</h2><p>Add multiple-choice questions and group them with a quiz.</p></div>
+          </article>
+          <article>
+            <span>03</span>
+            <div><h2>Take a timed quiz</h2><p>Students receive instructions, a timer, and a focused quiz screen.</p></div>
+          </article>
+          <article>
+            <span>04</span>
+            <div><h2>Review the result</h2><p>See marks, attempted questions, selected answers, and correct answers.</p></div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="workflow-section">
+      <div class="section-heading">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>A straightforward quiz flow.</h2>
+      </div>
+      <div class="workflow-grid">
+        <article><span>1</span><h3>Set up</h3><p>Admins add a category, quiz details, and questions.</p></article>
+        <article><span>2</span><h3>Publish</h3><p>Active quizzes appear in the student dashboard by category.</p></article>
+        <article><span>3</span><h3>Review</h3><p>After submission, students can check their score and answers.</p></article>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="workspace-card workspace-card--student">
+        <p class="eyebrow">FOR STUDENTS</p>
+        <h2>Find a quiz and focus on the questions.</h2>
+        <ul>
+          <li>Browse active quizzes by category</li>
+          <li>Read instructions before starting</li>
+          <li>Review answers after submitting</li>
+        </ul>
+      </div>
+      <div class="workspace-card workspace-card--admin">
+        <p class="eyebrow">FOR ADMINISTRATORS</p>
+        <h2>Keep quiz content in one workspace.</h2>
+        <ul>
+          <li>Manage categories, quizzes, and questions</li>
+          <li>Create and view question papers</li>
+          <li>View quiz results for each quiz</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div>
+        <p class="eyebrow">READY TO BEGIN?</p>
+        <h2>Start with your first quiz.</h2>
+      </div>
+      <a class="button button-primary" routerLink="/signup">Create an account <span>→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a routerLink="/" class="footer-brand">meritly<span>•</span></a>
+    <span>Quiz management made clear.</span>
+    <a routerLink="/login">Sign in</a>
+  </footer>
+</div>

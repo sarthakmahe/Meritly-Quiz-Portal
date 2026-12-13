@@ -1,0 +1,23 @@
+<app-navbar></app-navbar>
+<div class="bootstrap-wrapper">
+    <header class="dashboard-header">
+        <div>
+            <p>LEARNING WORKSPACE</p>
+            <h1>Your dashboard</h1>
+            <span>Choose a category and continue learning at your own pace.</span>
+        </div>
+        <div class="dashboard-header__mark" aria-hidden="true">✓</div>
+    </header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2">
+                <app-side-bar></app-side-bar>
+
+            </div>
+            <div class="col-md-10">
+                <router-outlet></router-outlet>
+
+            </div>
+        </div>
+    </div>
+</div>

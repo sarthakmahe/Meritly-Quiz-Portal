@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+<main class="auth-page auth-page--login">
+    <div class="auth-shell">
+        <aside class="auth-intro">
+            <p class="auth-kicker">WELCOME BACK</p>
+            <h1>Pick up where<br><em>you left off.</em></h1>
+            <p>Sign in to take your next quiz or manage assessments for your class.</p>
+            <div class="intro-rule"></div>
+            <span>meritly</span>
+        </aside>
+
+        <section class="auth-panel">
+            <mat-card class="mat-card auth-card">
+                <header class="auth-header">
+                    <p class="auth-kicker">ACCOUNT ACCESS</p>
+                    <h2>Sign in</h2>
+                    <p>Use your Meritly account to continue.</p>
+                </header>
+                <form (ngSubmit)="submit()">
+                    <mat-form-field class="full-width" appearance="outline">
+                        <mat-label>Username</mat-label>
+                        <input required
+                        name="username"
+                        [(ngModel)]="loginDetails.username"
+                        matInput placeholder="Enter your username">
+                    </mat-form-field>
+                    <mat-form-field class="full-width" appearance="outline">
+                        <mat-label>Password</mat-label>
+                        <input required
+                        [(ngModel)]="loginDetails.password" 
+                        name="password"
+                         type="password" matInput 
+                        placeholder="Enter your password">
+                    </mat-form-field>
+                    <div class="auth-actions">
+                        <button type="submit" class="auth-submit" mat-raised-button color="primary">Sign in</button>
+                        <button class="auth-reset" mat-raised-button color="warn">Clear</button>
+                    </div>
+                </form>
+                <p class="auth-footnote">New here? Create an account from the navigation above.</p>
+            </mat-card>
+        </section>
+    </div>
+</main>

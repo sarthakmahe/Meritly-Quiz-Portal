@@ -1,0 +1,59 @@
+<app-navbar></app-navbar>
+<main class="auth-page auth-page--signup">
+    <div class="auth-shell">
+        <aside class="auth-intro">
+            <p class="auth-kicker">STUDENT ACCESS</p>
+            <h1>Start with a<br><em>clear slate.</em></h1>
+            <p>Create your account to access published quizzes, receive results, and keep track of your attempts.</p>
+            <div class="intro-rule"></div>
+            <span>meritly</span>
+        </aside>
+
+        <section class="auth-panel">
+            <mat-card class="mat-card auth-card">
+                    <header class="auth-header">
+                        <p class="auth-kicker">CREATE ACCOUNT</p>
+                        <h2>Join Meritly</h2>
+                        <p>A few details and you are ready to begin.</p>
+                    </header>
+                    <form (ngSubmit)="formSubmit()" novalidate>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Username (3–20 characters)</mat-label>
+                            <input required minlength="3" maxlength="20" pattern="[a-zA-Z0-9]+" 
+                                name="username" [(ngModel)]="user.username" matInput placeholder="Enter username">
+                        </mat-form-field>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>First name (2–20 characters)</mat-label>
+                            <input required minlength="2" maxlength="20" pattern="[a-zA-Z]+" 
+                                name="firstname" [(ngModel)]="user.firstName" matInput placeholder="Enter first name">
+                        </mat-form-field>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Last name (2–20 characters)</mat-label>
+                            <input required minlength="2" maxlength="20" pattern="[a-zA-Z]+" 
+                                name="lastname" [(ngModel)]="user.lastName" matInput placeholder="Enter last name">
+                        </mat-form-field>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Email address</mat-label>
+                            <input required type="email" 
+                                name="email" [(ngModel)]="user.email" matInput placeholder="you@example.com">
+                        </mat-form-field>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Phone number (10 digits)</mat-label>
+                            <input required name="phone" type="tel" pattern="[0-9]{10}"
+                                [(ngModel)]="user.phone" matInput placeholder="Enter phone number">
+                        </mat-form-field>
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Password (at least 6 characters)</mat-label>
+                            <input required minlength="6" 
+                                name="password" [(ngModel)]="user.password" type="password" matInput placeholder="Create password">
+                        </mat-form-field>
+                        <div class="auth-actions">
+                            <button type="submit" class="auth-submit" mat-raised-button color="primary">Create account</button>
+                            <button type="reset" class="auth-reset" mat-raised-button color="warn">Clear</button>
+                        </div>
+                    </form>
+                    <p class="auth-footnote">Already registered? Sign in from the navigation above.</p>
+                </mat-card>
+        </section>
+    </div>
+</main>

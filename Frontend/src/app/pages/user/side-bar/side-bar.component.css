@@ -1,0 +1,13 @@
+:host { display: block; position: sticky; top: 18px; }
+
+mat-card { background: var(--merit-card) !important; border-color: var(--merit-line) !important; border-radius: 11px !important; overflow: hidden; padding: 8px !important; }
+
+[mat-subheader] { color: var(--merit-copy); font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 12px 14px 9px; }
+
+button[mat-list-item] { border-radius: 7px; margin: 2px 0; min-height: 43px; }
+
+.mat-item { align-items: center; display: flex; }
+.mat-item mat-icon { color: #6680d9 !important; font-size: 19px; height: 19px; width: 19px; }
+.mat-item span { color: var(--merit-ink) !important; font-size: 13px; font-weight: 600; padding-left: 10px; }
+
+button[mat-list-item]:hover { background: color-mix(in srgb, var(--merit-blue) 12%, transparent); }

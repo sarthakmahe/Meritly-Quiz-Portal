@@ -1,0 +1,211 @@
+:root {
+  --merit-ink: #17213f;
+  --merit-copy: #58657d;
+  --merit-blue: #365cff;
+  --merit-mint: #78ddc0;
+  --merit-paper: #f7f9fd;
+  --merit-line: #dfe4ee;
+  --merit-card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  background: var(--merit-paper);
+  color: var(--merit-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+.light {
+  --merit-paper: #f3f6fc;
+  --merit-card: #ffffff;
+  --merit-ink: #17213f;
+  --merit-copy: #58657d;
+  --merit-line: #dce4f0;
+  --dashboard-bg: #eef3fb;
+  --dashboard-glow: rgba(120, 153, 231, 0.18);
+  --sidebar-surface: #17213f;
+  --sidebar-ink: #e6edff;
+  --sidebar-muted: #acbadd;
+  --header-surface: #1d2b4d;
+  --header-ink: #f7f9ff;
+  --header-muted: #c4d0ed;
+  background: var(--merit-paper);
+  color: var(--merit-ink);
+  min-height: 100vh;
+}
+
+.light .mat-card {
+  background: var(--merit-card) !important;
+  border: 1px solid var(--merit-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(27, 44, 80, 0.05) !important;
+  color: var(--merit-ink) !important;
+}
+
+.light .theme-text {
+  background: transparent !important;
+  color: var(--merit-ink) !important;
+}
+
+.dark {
+  --merit-paper: #101a33;
+  --merit-card: #1b2949;
+  --merit-ink: #eef3ff;
+  --merit-copy: #b9c6df;
+  --merit-line: #2c3d63;
+  --dashboard-bg: #101b35;
+  --dashboard-glow: rgba(78, 113, 203, 0.2);
+  --sidebar-surface: #131f3c;
+  --sidebar-ink: #e6edff;
+  --sidebar-muted: #aebddd;
+  --header-surface: #0d1630;
+  --header-ink: #edf2ff;
+  --header-muted: #adbbd9;
+  background: var(--merit-paper);
+  color: var(--merit-ink);
+  min-height: 100vh;
+}
+
+.dark .mat-card {
+  background: #1b2949 !important;
+  border: 1px solid #2b3c62 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(3, 8, 23, 0.22) !important;
+  color: #eef3ff !important;
+}
+
+.dark .theme-text, .dark mat-card-title, .dark mat-card-subtitle {
+  background: transparent !important;
+  color: #eef3ff !important;
+}
+
+.dark mat-card-content { color: #c1cce3 !important; }
+
+.dark .title,
+.dark .auth-footnote { color: var(--merit-copy) !important; }
+
+.bootstrap-wrapper {
+  padding: 22px 0;
+}
+
+mat-card, .mat-card {
+  color: var(--merit-ink);
+}
+
+mat-card-header { margin-bottom: 12px; }
+mat-card-title, mat-card-subtitle { color: var(--merit-ink) !important; }
+mat-card-subtitle { color: var(--merit-copy) !important; }
+mat-card-content { color: var(--merit-copy); line-height: 1.55; }
+mat-card-actions { padding: 8px 0 0 !important; }
+
+button[mat-raised-button], button[mat-flat-button] {
+  background: var(--merit-blue) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  min-height: 38px !important;
+}
+
+button[mat-stroked-button], button[mat-button] {
+  border-radius: 7px !important;
+  color: var(--merit-blue) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+button[color='warn'][mat-raised-button], button[color='warn'][mat-flat-button] {
+  background: #ed6b64 !important;
+}
+
+button[color='warn'][mat-button], button[color='warn'][mat-stroked-button] {
+  color: #d65652 !important;
+}
+
+mat-form-field { color: var(--merit-ink); }
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+  border-color: #cbd4e4 !important;
+}
+
+.mat-mdc-form-field-focus-overlay { background: transparent !important; }
+
+.table, table {
+  border-color: var(--merit-line) !important;
+  color: var(--merit-ink);
+}
+
+.table tr td, .table th, .table td {
+  border-color: var(--merit-line) !important;
+}
+
+.active {
+  background: rgba(120, 221, 192, 0.16) !important;
+  border-left: 3px solid var(--merit-mint) !important;
+}
+
+mat-drawer-container {
+  background: var(--merit-paper) !important;
+}
+
+mat-drawer {
+  background: #17213f !important;
+  border-right: 0 !important;
+  color: #fff !important;
+}
+
+mat-drawer .theme-text, mat-drawer .mat-mdc-list-item-unscoped-content, mat-drawer .mdc-list-item__primary-text {
+  background: transparent !important;
+  color: #dce5ff !important;
+}
+
+mat-drawer .mat-mdc-list-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+mat-drawer .active, mat-drawer .active button {
+  color: #fff !important;
+}
+
+.mat-mdc-progress-spinner circle { stroke: var(--merit-blue) !important; }
+
+/* The landing page uses its own tokens, so mirror the app theme class here at the global level. */
+.dark app-home .product-landing {
+  --ink: #eff4ff;
+  --copy: #b5c1d9;
+  --paper: #101a33;
+  --line: #2a3a5c;
+  --blue: #8ca3ff;
+  --mint: #78ddc0;
+}
+
+.dark app-home .button-secondary { border-color: #516384; color: #eff4ff; }
+.dark app-home .hero-note { color: #9facbf; }
+.dark app-home .product-preview { background: #1a2949; border-color: #304265; box-shadow: 0 26px 55px rgba(1, 7, 23, .36); }
+.dark app-home .preview-topbar, .dark app-home .preview-side { background: #14203d; border-color: #2a3b5e; color: #aab7ce; }
+.dark app-home .window-controls i { background: #526484; }
+.dark app-home .preview-greeting h2, .dark app-home .list-heading { color: #eff4ff; }
+.dark app-home .preview-greeting small, .dark app-home .preview-side > small { color: #91a4c7; }
+.dark app-home .avatar { background: #273b70; color: #b8c7ff; }
+.dark app-home .assessment-row { border-color: #2a3b5e; }
+.dark app-home .assessment-row b { color: #e7edff; }
+.dark app-home .assessment-row small, .dark app-home .assessment-row > strong, .dark app-home .side-task { color: #a9b7cf; }
+.dark app-home .audience-section { background: #172543; }
+.dark app-home .student-card { background: #213252; }
+.dark app-home .student-card h3 { color: #eff4ff; }
+.dark app-home .student-card p { color: #c0cae0; }
+.dark app-home .feature-grid p, .dark app-home .value-strip p { color: #b5c1d9; }
+.dark app-home footer a, .dark app-home footer { color: #aebbd3; }
+
+@media (max-width: 768px) {
+  .bootstrap-wrapper { padding: 15px 0; }
+  mat-card { border-radius: 10px !important; }
+}
