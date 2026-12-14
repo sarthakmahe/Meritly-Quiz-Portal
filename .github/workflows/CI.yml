@@ -25,9 +25,12 @@ jobs:
           distribution: temurin
           cache: maven
 
+      - name: Check Maven Version
+        run: mvn -version
+
       - name: Build Backend
         working-directory: Backend
-        run: chmod +x mvnw && ./mvnw clean verify
+        run: mvn -B -ntp clean verify
 
   frontend-build:
     name: Build Angular Frontend
