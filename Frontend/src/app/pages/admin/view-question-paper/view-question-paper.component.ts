@@ -118,12 +118,10 @@ export class ViewQuestionPaperComponent implements OnInit{
     });
   }
 
-  downloadQuestionPaper() {
-    const logo = document.querySelector('.college-logo') as HTMLElement;
-  logo.style.display = 'none';
+  async downloadQuestionPaper(): Promise<void> {
     const options = {
       margin: [5,5],
-      filename: 'question_paper.pdf',
+      filename: `${this.questionPaper.test || 'question_paper'}.pdf`,
       image: { type: 'jpeg', quality: 0.98 },
       html2canvas: { width: 880, scale: 2 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', putOnlyUsedFonts: true, floatPrecision: 16 },
@@ -131,11 +129,18 @@ export class ViewQuestionPaperComponent implements OnInit{
     };
 
     const element = this.elementRef.nativeElement.querySelector('.question-paper');
+    if (!element) {
+      console.error('Question paper content was not found.');
+      return;
+    }
 
-    html2pdf()
-      .from(element)
-      .set(options)
-      .save();
-      logo.style.display = 'block';
+    try {
+      await html2pdf()
+        .from(element)
+        .set(options)
+        .save();
+    } catch (error) {
+      console.error('Error downloading question paper:', error);
+    }
   }
 }

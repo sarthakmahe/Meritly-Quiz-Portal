@@ -74,8 +74,6 @@ mat-drawer mat-list-item.active mat-icon { color: #78ddc0 !important; }
   width: 56px;
 }
 
-.admin-outlet { min-height: 1500px; }
-
 @media (max-width: 700px) {
   .admin-content { padding: 18px 16px; }
   .dashboard-header { padding: 21px; }

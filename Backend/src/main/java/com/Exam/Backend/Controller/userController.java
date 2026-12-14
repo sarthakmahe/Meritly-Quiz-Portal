@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import com.Exam.Backend.Service.*;
+import com.Exam.Backend.Repository.userRepository;
 
 import java.util.HashSet;
 import java.util.List;
@@ -24,13 +25,30 @@ public class userController {
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
+    @Autowired
+    private userRepository userRepository;
+
     @PostMapping("/")
     public User createUser(@RequestBody User user) throws Exception {
         user.setPassword(this.bCryptPasswordEncoder.encode(user.getPassword()));
         Set<userRole> roles=new HashSet<>();
         Role role=new Role();
-        role.setRoleName("NORMAL");
-        role.setRoleId(10L);
+
+        boolean wantsAdmin="ADMINISTRATOR".equalsIgnoreCase(user.getAccountType());
+        boolean hasAdmin=this.userRepository.findAll().stream()
+                .anyMatch(existingUser -> existingUser.getAuthorities().stream()
+                        .anyMatch(authority -> "ADMIN".equals(authority.getAuthority())));
+
+        if(wantsAdmin){
+            if(hasAdmin){
+                throw new Exception("Administrator accounts must be created by an existing administrator.");
+            }
+            role.setRoleName("ADMIN");
+            role.setRoleId(11L);
+        }else{
+            role.setRoleName("NORMAL");
+            role.setRoleId(10L);
+        }
 
         userRole userRole=new userRole();
         userRole.setUser(user);
@@ -38,6 +56,21 @@ public class userController {
 
         roles.add(userRole);
         return this.userService.createUser(user,roles);
+    }
+
+    @PostMapping("/admin")
+    public User createAdmin(@RequestBody User user) throws Exception {
+        user.setPassword(this.bCryptPasswordEncoder.encode(user.getPassword()));
+        Set<userRole> roles=new HashSet<>();
+        Role role=new Role();
+        role.setRoleName("ADMIN");
+        role.setRoleId(11L);
+
+        userRole userRole=new userRole();
+        userRole.setUser(user);
+        userRole.setRole(role);
+        roles.add(userRole);
+        return this.userService.createUser(user, roles);
     }
 
     @GetMapping("/{username}")

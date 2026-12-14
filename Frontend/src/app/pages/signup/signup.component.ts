@@ -27,14 +27,14 @@ export class SignupComponent implements OnInit{
     lastName:'',
     password:'',
     email:'',
-    phone:''
+    phone:'',
+    accountType:'STUDENT'
   };
 
   ngOnInit(): void {
      
   }
   formSubmit(){
-
     if(this.user.username==null || this.user.username==''){
         this.snack.open("Username is required","OK",{
           duration:2000

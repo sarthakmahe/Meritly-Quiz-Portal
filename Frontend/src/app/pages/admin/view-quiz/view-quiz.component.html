@@ -1,21 +1,95 @@
-<mat-card *ngFor="let quiz of quizzes" style="margin-top: 10px;" class="mat-card">
-    <mat-card-header>
-        <div mat-card-avatar class="example-header-image"></div>
-        <mat-card-title class="theme-text">{{quiz.title}}</mat-card-title>
-        <mat-card-subtitle class="theme-text">{{quiz.category.title}}</mat-card-subtitle>
-    </mat-card-header>
-    <mat-card-content>{{quiz.description}}</mat-card-content>
-    <mat-card-actions>
-        <button [routerLink]="'/adminDashboard/view-questions/'+ quiz.qid+'/'+ quiz.title" mat-raised-button color="primary">Questions</button>
-        <button  mat-stroked-button color="primary" style="margin-left: 5px;">Max Marks {{quiz.maxMarks}}</button>
-        <button  mat-stroked-button color="primary" style="margin-left: 5px;">Questions: {{quiz.numberOfQuestions}}</button>
-        <button mat-stroked-button   [routerLink]="quiz.active ? '/adminDashboard/quiz-result/' + quiz.qid : ''" color="primary" *ngIf="quiz.active" style="margin-left: 5px;">Attempts</button>
-        <button mat-stroked-button color="primary" *ngIf="!quiz.active" (click)="showAlert()" style="margin-left: 5px;">Attempts</button>
-        <button [routerLink]="'/adminDashboard/update-quiz/' + quiz.qid" mat-flat-button color="primary" style="margin-left: 5px;">Update</button>
-        <button (click)="deleteQuiz(quiz.qid)" mat-raised-button color="warn" style="margin-left: 5px;">Delete</button>
+<section class="quiz-library">
+    <div class="library-toolbar">
+        <div>
+            <p class="library-eyebrow">QUIZ MANAGEMENT</p>
+            <h2>Manage quizzes</h2>
+            <span>{{ quizzes.length }} {{ quizzes.length === 1 ? 'quiz' : 'quizzes' }} in your library</span>
+        </div>
+        <button mat-raised-button color="primary" routerLink="/adminDashboard/add-quiz" class="add-quiz-button">
+            <mat-icon>add</mat-icon>
+            Create quiz
+        </button>
+    </div>
 
-    </mat-card-actions>
-</mat-card>
-<div class="container text-center mt-4">
-    <button mat-raised-button color="primary" routerLink="/adminDashboard/add-quiz">Add Quiz</button>
-</div>
+    <div class="quiz-grid">
+        <mat-card *ngFor="let quiz of quizzes" class="quiz-card">
+            <div class="quiz-card__top">
+                <div class="quiz-avatar" aria-hidden="true">
+                    <mat-icon>quiz</mat-icon>
+                </div>
+                <div class="quiz-heading">
+                    <h3>{{ quiz.title }}</h3>
+                    <p>{{ quiz.category.title }}</p>
+                </div>
+                <span class="status-badge" [class.status-published]="quiz.active" [class.status-draft]="!quiz.active">
+                    {{ quiz.active ? 'Published' : 'Draft' }}
+                </span>
+            </div>
+
+            <mat-card-content class="quiz-description">
+                {{ quiz.description }}
+            </mat-card-content>
+
+            <div class="quiz-stats">
+                <div class="quiz-stat">
+                    <mat-icon>help_outline</mat-icon>
+                    <div>
+                        <strong>{{ quiz.numberOfQuestions }}</strong>
+                        <span>Questions</span>
+                    </div>
+                </div>
+                <div class="quiz-stat">
+                    <mat-icon>workspace_premium</mat-icon>
+                    <div>
+                        <strong>{{ quiz.maxMarks }}</strong>
+                        <span>Max marks</span>
+                    </div>
+                </div>
+            </div>
+
+            <mat-card-actions class="quiz-actions">
+                <button
+                    [routerLink]="'/adminDashboard/view-questions/' + quiz.qid + '/' + quiz.title"
+                    mat-stroked-button
+                    color="primary">
+                    <mat-icon>menu_book</mat-icon>
+                    Questions
+                </button>
+                <button
+                    [routerLink]="'/adminDashboard/add-question/' + quiz.qid + '/' + quiz.title"
+                    mat-stroked-button
+                    color="primary">
+                    <mat-icon>add_circle_outline</mat-icon>
+                    Add question
+                </button>
+                <button
+                    mat-stroked-button
+                    color="primary"
+                    [routerLink]="quiz.active ? '/adminDashboard/quiz-result/' + quiz.qid : ''"
+                    *ngIf="quiz.active">
+                    <mat-icon>bar_chart</mat-icon>
+                    Attempts
+                </button>
+                <button mat-stroked-button color="primary" *ngIf="!quiz.active" (click)="showAlert()">
+                    <mat-icon>bar_chart</mat-icon>
+                    Attempts
+                </button>
+                <button [routerLink]="'/adminDashboard/update-quiz/' + quiz.qid" mat-flat-button color="primary">
+                    <mat-icon>edit</mat-icon>
+                    Update
+                </button>
+                <button (click)="deleteQuiz(quiz.qid)" mat-raised-button color="warn" class="delete-button">
+                    <mat-icon>delete</mat-icon>
+                    Delete
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+    <mat-card *ngIf="quizzes.length === 0" class="empty-state">
+        <mat-icon>quiz</mat-icon>
+        <h3>No quizzes yet</h3>
+        <p>Create your first quiz and start adding questions.</p>
+        <button mat-raised-button color="primary" routerLink="/adminDashboard/add-quiz">Create quiz</button>
+    </mat-card>
+</section>

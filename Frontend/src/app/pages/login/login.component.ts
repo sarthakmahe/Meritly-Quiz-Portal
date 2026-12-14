@@ -22,7 +22,8 @@ export class LoginComponent {
 
   public loginDetails={
     username:'',
-    password:''
+    password:'',
+    loginAs:'STUDENT'
   }
   http: any;
   errorMessage: string | undefined;
@@ -36,6 +37,7 @@ export class LoginComponent {
     if(this.loginDetails.username.trim()=='' || this.loginDetails.username==null){
         this.snackBar.open("Username is required !!",
         "",{duration:4000});
+        return;
     }
     if(this.loginDetails.password.trim()=='' || this.loginDetails.password==null){
       this.snackBar.open("Password is required !!",
@@ -49,14 +51,22 @@ export class LoginComponent {
 
     this.loginService.getCurrentUser().subscribe((user:any)=>{
       this.loginService.setUser(user);
-      if(this.loginService.getUserRole()=="NORMAL"){
+      const actualRole=this.loginService.getUserRole();
+      const selectedRole=this.loginDetails.loginAs;
+
+      if(selectedRole==='STUDENT' && actualRole==='NORMAL'){
         this.router.navigate(['/userDashboard/0']);
       }
-      else if(this.loginService.getUserRole()=="ADMIN"){
+      else if(selectedRole==='TEACHER' && actualRole==='ADMIN'){
         this.router.navigate(['/adminDashboard']);
       }
       else{
        this.loginService.logout();
+       this.snackBar.open(
+         `This account does not have ${selectedRole.toLowerCase()} access.`,
+         '',
+         {duration:4000}
+       );
       }
     })
   },
@@ -69,5 +79,11 @@ export class LoginComponent {
     })
   }
   );
+  }
+
+  public clear(){
+    this.loginDetails.username='';
+    this.loginDetails.password='';
+    this.loginDetails.loginAs='STUDENT';
   }
 }

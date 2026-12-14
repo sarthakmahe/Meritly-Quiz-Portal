@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import {MatCardModule} from '@angular/material/card';
 import {MatListModule} from '@angular/material/list';
@@ -40,7 +40,7 @@ export class AddQuestionsComponent implements OnInit {
   }
 
   constructor(private route:ActivatedRoute,private questionService:QuestionService,
-    private snack:MatSnackBar){}
+    private snack:MatSnackBar, private router:Router){}
   ngOnInit(): void {
     this.qId=this.route.snapshot.params['id'];
     this.qTitle=this.route.snapshot.params['title'];
@@ -54,6 +54,12 @@ export class AddQuestionsComponent implements OnInit {
      this.snack.open("content should not be empty!!",'',{
       duration:3000
      });
+      return;
+    }
+    if(this.questions.option1.trim()=='' || this.questions.option1.trim()==null){
+      this.snack.open("Options should not be empty!!",'',{
+        duration:3000
+       });
       return;
     }
     if(this.questions.option2.trim()=='' || this.questions.option2.trim()==null){
@@ -84,7 +90,27 @@ export class AddQuestionsComponent implements OnInit {
 
     this.questionService.addQuestion(this.questions).subscribe(
       (data:any)=>{
-        Swal.fire("success","Question Added Successfully","success");
+        Swal.fire({
+          icon:"success",
+          title:"Question added",
+          text:"You can add another question now.",
+          confirmButtonText:"Add another",
+          showCancelButton:true,
+          cancelButtonText:"View questions"
+        }).then((result)=>{
+          if (!result.isConfirmed) {
+            this.router.navigate(['/adminDashboard/view-questions', this.qId, this.qTitle]);
+          }
+        });
+        this.questions={
+          quiz:{ qid:this.qId },
+          content:'',
+          option1:'',
+          option2:'',
+          option3:'',
+          option4:'',
+          answer:''
+        };
       },
       (error)=>{
         Swal.fire("error","Error Occured!!",'error');

@@ -5,6 +5,7 @@ import com.Exam.Backend.Repository.questionPaper.questionPaperRepository;
 import com.Exam.Backend.Service.questionPaper.questionPaperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,12 +48,11 @@ public class questionPaperServiceImpl implements questionPaperService {
     }
 
     @Override
+    @Transactional
     public void deleteQuestionPaper(Long qid) throws Exception {
-
-        QuestionPaper questionPaper=new QuestionPaper();
-        questionPaper.setQid(qid);
+        QuestionPaper questionPaper = this.questionPaperRepository.findById(qid)
+                .orElseThrow(() -> new Exception("Question Paper not found with id " + qid));
         this.questionPaperRepository.delete(questionPaper);
-
     }
 
     @Override

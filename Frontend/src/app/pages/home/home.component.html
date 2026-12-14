@@ -2,90 +2,110 @@
   <app-navbar></app-navbar>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">MERITLY QUIZ PORTAL</p>
-        <h1>Quizzes that are simple to create and clear to take.</h1>
+        <p class="eyebrow">ASSESSMENT MANAGEMENT, MADE CLEAR</p>
+        <h1 id="hero-title">A better way to run quizzes.</h1>
         <p class="hero-summary">
-          Meritly helps educators organise quizzes and questions, while students can take published quizzes and review their results.
+          Create and organise assessments in one place. Students can find published quizzes, take them with clear instructions, and review their results.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" routerLink="/signup">Create an account <span>→</span></a>
-          <a class="button button-secondary" routerLink="/login">Sign in</a>
+          <a class="button button-primary" routerLink="/signup">Create an account</a>
+          <a class="button button-secondary" href="#workflow">See how it works</a>
         </div>
       </div>
 
-      <section class="capability-panel" aria-label="Available features">
-        <div class="capability-panel__top">
-          <span class="panel-dot"></span>
-          <p>AVAILABLE IN MERITLY</p>
+      <figure class="workspace-preview" aria-label="Sample view of the Meritly quiz workspace">
+        <div class="preview-window">
+          <div class="preview-toolbar">
+            <span>MERITLY WORKSPACE</span>
+            <span>SAMPLE VIEW</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-content">
+              <div class="preview-heading">
+                <div>
+                  <p>QUIZ LIBRARY</p>
+                  <h2>Your assessments</h2>
+                </div>
+                <span class="preview-create">+ New quiz</span>
+              </div>
+              <div class="preview-quiz-row">
+                <span class="quiz-mark">B</span>
+                <span class="quiz-info"><strong>Biology review</strong><small>Science · 8 questions</small></span>
+                <span class="quiz-status">Published</span>
+              </div>
+              <div class="preview-quiz-row">
+                <span class="quiz-mark">M</span>
+                <span class="quiz-info"><strong>Algebra practice</strong><small>Mathematics · 12 questions</small></span>
+                <span class="quiz-status quiz-status--draft">Draft</span>
+              </div>
+              <div class="preview-quiz-row">
+                <span class="quiz-mark">H</span>
+                <span class="quiz-info"><strong>World history</strong><small>History · 10 questions</small></span>
+                <span class="quiz-status">Published</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="capability-list">
-          <article>
-            <span>01</span>
-            <div><h2>Organise quizzes</h2><p>Create categories, add quizzes, and publish them when ready.</p></div>
-          </article>
-          <article>
-            <span>02</span>
-            <div><h2>Build questions</h2><p>Add multiple-choice questions and group them with a quiz.</p></div>
-          </article>
-          <article>
-            <span>03</span>
-            <div><h2>Take a timed quiz</h2><p>Students receive instructions, a timer, and a focused quiz screen.</p></div>
-          </article>
-          <article>
-            <span>04</span>
-            <div><h2>Review the result</h2><p>See marks, attempted questions, selected answers, and correct answers.</p></div>
-          </article>
-        </div>
-      </section>
+      </figure>
     </section>
 
-    <section class="workflow-section">
+    <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
       <div class="section-heading">
-        <p class="eyebrow">HOW IT WORKS</p>
-        <h2>A straightforward quiz flow.</h2>
+        <p class="eyebrow">FROM SETUP TO RESULTS</p>
+        <h2 id="workflow-title">The whole quiz process, in one place.</h2>
+        <p>Keep assessment preparation straightforward, from the first question to the final review.</p>
       </div>
       <div class="workflow-grid">
-        <article><span>1</span><h3>Set up</h3><p>Admins add a category, quiz details, and questions.</p></article>
-        <article><span>2</span><h3>Publish</h3><p>Active quizzes appear in the student dashboard by category.</p></article>
-        <article><span>3</span><h3>Review</h3><p>After submission, students can check their score and answers.</p></article>
+        <article>
+          <span class="step-label">01 / PREPARE</span>
+          <h3>Build your quiz</h3>
+          <p>Group quizzes by category, add questions, and set the details students need before they begin.</p>
+        </article>
+        <article>
+          <span class="step-label">02 / PUBLISH</span>
+          <h3>Make it available</h3>
+          <p>Publish a quiz when it is ready. Students can find available quizzes from their dashboard.</p>
+        </article>
+        <article>
+          <span class="step-label">03 / REVIEW</span>
+          <h3>Check the results</h3>
+          <p>Review scores and submitted answers after a quiz, and keep question papers alongside your other materials.</p>
+        </article>
       </div>
     </section>
 
-    <section class="workspace-section">
-      <div class="workspace-card workspace-card--student">
-        <p class="eyebrow">FOR STUDENTS</p>
-        <h2>Find a quiz and focus on the questions.</h2>
-        <ul>
-          <li>Browse active quizzes by category</li>
-          <li>Read instructions before starting</li>
-          <li>Review answers after submitting</li>
-        </ul>
-      </div>
-      <div class="workspace-card workspace-card--admin">
+    <section class="audience-section" aria-label="Meritly for administrators and students">
+      <article class="audience-card audience-card--admin">
         <p class="eyebrow">FOR ADMINISTRATORS</p>
-        <h2>Keep quiz content in one workspace.</h2>
-        <ul>
-          <li>Manage categories, quizzes, and questions</li>
-          <li>Create and view question papers</li>
-          <li>View quiz results for each quiz</li>
-        </ul>
-      </div>
+        <h2>Spend less time keeping materials in order.</h2>
+        <p>Manage categories, quizzes, questions, question papers, and results from your dashboard.</p>
+        <a routerLink="/login">Sign in to your workspace <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="audience-card audience-card--student">
+        <p class="eyebrow">FOR STUDENTS</p>
+        <h2>Know where to start and what to expect.</h2>
+        <p>Browse quizzes by category, read the instructions, then review your answers after submitting.</p>
+        <a routerLink="/signup">Get started <span aria-hidden="true">→</span></a>
+      </article>
     </section>
 
     <section class="closing-section">
       <div>
-        <p class="eyebrow">READY TO BEGIN?</p>
-        <h2>Start with your first quiz.</h2>
+        <p class="eyebrow">MERITLY QUIZ PORTAL</p>
+        <h2>Ready to get started?</h2>
       </div>
-      <a class="button button-primary" routerLink="/signup">Create an account <span>→</span></a>
+      <div class="closing-actions">
+        <a class="button button-primary" routerLink="/signup">Create an account</a>
+        <a class="closing-signin" routerLink="/login">Already registered? Sign in</a>
+      </div>
     </section>
   </main>
 
   <footer>
     <a routerLink="/" class="footer-brand">meritly<span>•</span></a>
-    <span>Quiz management made clear.</span>
+    <span>Quiz and question-paper management for learning.</span>
     <a routerLink="/login">Sign in</a>
   </footer>
 </div>

@@ -1,0 +1,36 @@
+<mat-card class="administrator-card">
+  <header>
+    <p>ADMINISTRATOR ACCESS</p>
+    <h2>Create an administrator</h2>
+  </header>
+  <form (ngSubmit)="create()" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Username</mat-label>
+      <input matInput required minlength="3" name="username" [(ngModel)]="administrator.username">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>First name</mat-label>
+      <input matInput required name="firstName" [(ngModel)]="administrator.firstName">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Last name</mat-label>
+      <input matInput required name="lastName" [(ngModel)]="administrator.lastName">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput required type="email" name="email" [(ngModel)]="administrator.email">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Phone</mat-label>
+      <input matInput required name="phone" [(ngModel)]="administrator.phone">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput required minlength="6" type="password" name="password" [(ngModel)]="administrator.password">
+    </mat-form-field>
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit">Create administrator</button>
+      <button mat-raised-button type="button" (click)="clear()">Clear</button>
+    </div>
+  </form>
+</mat-card>

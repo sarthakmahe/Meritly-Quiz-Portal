@@ -1,0 +1,18 @@
+.question-content {
+  width: 100%;
+}
+
+.form-actions button {
+  align-items: center;
+  display: inline-flex;
+  gap: 5px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+}

@@ -6,6 +6,7 @@ import com.Exam.Backend.Repository.questionPaper.parentQuestionRepository;
 import com.Exam.Backend.Service.questionPaper.parentQuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +18,12 @@ public class parentQuestionServcieImpl implements parentQuestionService {
     private parentQuestionRepository parentQuestionRepository;
 
     @Override
+    @Transactional
     public parentQuestion addQuestion(parentQuestion parentQuestion) {
+        if (parentQuestion.getSubQuestions() != null) {
+            parentQuestion.getSubQuestions()
+                    .forEach(subQuestion -> subQuestion.setParentQuestion(parentQuestion));
+        }
         return this.parentQuestionRepository.save(parentQuestion);
     }
 

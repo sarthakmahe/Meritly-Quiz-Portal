@@ -1,6 +1,7 @@
 package com.Exam.Backend.Model.questionPaper;
 
 
+import com.Exam.Backend.Model.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -33,6 +34,10 @@ public class QuestionPaper {
     private String note;
     private int maxMarks;
     private String co1,co2,co3,co4;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JsonIgnore
+    private User owner;
 
     @OneToMany(mappedBy = "questionPaper",fetch = FetchType.EAGER,cascade = CascadeType.ALL)
     @JsonIgnore

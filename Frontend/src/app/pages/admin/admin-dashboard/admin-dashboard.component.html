@@ -1,6 +1,6 @@
 <app-navbar  (toggleSidebarEvent)="toggleSidebar()"></app-navbar>
     <mat-drawer-container class="mat-card" autosize>
-    <mat-drawer class="mat-card"  #drawer opened="isSidebarOpen" [style.width]="sidebarWidth()" mode="side" position="start">
+    <mat-drawer #drawer opened="isSidebarOpen" [style.width]="sidebarWidth()" mode="side" position="start">
     <mat-nav-list class="theme-text">
         <p class="nav-section">OVERVIEW</p>
         <mat-list-item  routerLinkActive="active" [class.active]="dashboardActive">
@@ -13,6 +13,12 @@
             <button mat-button class="theme-text" (click)="toggleDashboardDeActive()" routerLink="/adminDashboard/profile">
                 <mat-icon>account_circle</mat-icon>
                <span>Profile</span> 
+            </button>
+        </mat-list-item>
+        <mat-list-item routerLinkActive="active">
+            <button mat-button class="theme-text" (click)="toggleDashboardDeActive()" routerLink="/adminDashboard/create-administrator">
+                <mat-icon>admin_panel_settings</mat-icon>
+                <span>Create administrator</span>
             </button>
         </mat-list-item>
 

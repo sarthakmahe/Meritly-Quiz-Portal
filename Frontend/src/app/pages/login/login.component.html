@@ -17,6 +17,25 @@
                     <p>Use your Meritly account to continue.</p>
                 </header>
                 <form (ngSubmit)="submit()">
+                    <fieldset class="login-role">
+                        <legend>Login as</legend>
+                        <label class="login-role-option">
+                            <input type="radio" name="loginAs" value="STUDENT"
+                                [(ngModel)]="loginDetails.loginAs">
+                            <span>
+                                <strong>Student</strong>
+                                <small>Take quizzes and view results</small>
+                            </span>
+                        </label>
+                        <label class="login-role-option">
+                            <input type="radio" name="loginAs" value="TEACHER"
+                                [(ngModel)]="loginDetails.loginAs">
+                            <span>
+                                <strong>Teacher</strong>
+                                <small>Manage quizzes and assessments</small>
+                            </span>
+                        </label>
+                    </fieldset>
                     <mat-form-field class="full-width" appearance="outline">
                         <mat-label>Username</mat-label>
                         <input required
@@ -34,7 +53,7 @@
                     </mat-form-field>
                     <div class="auth-actions">
                         <button type="submit" class="auth-submit" mat-raised-button color="primary">Sign in</button>
-                        <button class="auth-reset" mat-raised-button color="warn">Clear</button>
+                        <button type="button" class="auth-reset" mat-raised-button color="warn" (click)="clear()">Clear</button>
                     </div>
                 </form>
                 <p class="auth-footnote">New here? Create an account from the navigation above.</p>

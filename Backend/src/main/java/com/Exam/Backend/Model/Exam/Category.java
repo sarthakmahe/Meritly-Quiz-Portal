@@ -1,5 +1,6 @@
 package com.Exam.Backend.Model.Exam;
 
+import com.Exam.Backend.Model.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -25,6 +26,10 @@ public class Category {
     private String title;
 
     private String description;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JsonIgnore
+    private User owner;
 
     @OneToMany(mappedBy = "category",cascade = CascadeType.ALL)
     @JsonIgnore

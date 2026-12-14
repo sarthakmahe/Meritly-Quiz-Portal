@@ -6,8 +6,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.Exam.Backend.Service.quizService;
+import com.Exam.Backend.Model.User;
+import com.Exam.Backend.Repository.quizRepository;
+import com.Exam.Backend.Repository.userRepository;
 
 import java.util.List;
+import java.security.Principal;
 
 
 @RestController
@@ -18,13 +22,26 @@ public class quizController {
     @Autowired
     private quizService quizService;
 
+    @Autowired
+    private quizRepository quizRepository;
+
+    @Autowired
+    private userRepository userRepository;
+
     @PostMapping("/")
-    public Quiz addQuiz(@RequestBody Quiz quiz) {
+    public Quiz addQuiz(@RequestBody Quiz quiz, Principal principal) {
+        quiz.setOwner(this.userRepository.findByUsername(principal.getName()));
         return this.quizService.addQuiz(quiz);
     }
 
     @GetMapping("/")
-    public ResponseEntity<?> getAllQuizzes() {
+    public ResponseEntity<?> getAllQuizzes(Principal principal) {
+        User user=this.userRepository.findByUsername(principal.getName());
+        boolean admin=user.getAuthorities().stream()
+                .anyMatch(authority -> "ADMIN".equals(authority.getAuthority()));
+        if(admin){
+            return ResponseEntity.ok(this.quizRepository.findByOwner(user));
+        }
         return ResponseEntity.ok(this.quizService.getAllQuizzes());
     }
 

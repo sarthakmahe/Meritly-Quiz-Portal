@@ -1,3 +1,246 @@
-.mat-card{
-    margin-bottom: 5px;
+:host {
+    display: block;
+}
+
+.paper-library {
+    width: 100%;
+}
+
+.library-toolbar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.library-toolbar h2 {
+    color: var(--merit-ink);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 2px 0 4px;
+}
+
+.library-toolbar span {
+    color: var(--merit-copy);
+    font-size: 13px;
+}
+
+.library-eyebrow {
+    color: var(--merit-blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    margin: 0;
+}
+
+.add-paper-button {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+}
+
+.paper-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+}
+
+.paper-card {
+    border: 1px solid var(--merit-line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(36, 55, 92, .07) !important;
+    padding: 18px 20px 14px;
+}
+
+.paper-card__top {
+    align-items: center;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+}
+
+.paper-avatar {
+    align-items: center;
+    background: color-mix(in srgb, var(--merit-blue) 9%, var(--merit-card));
+    border: 1px solid color-mix(in srgb, var(--merit-blue) 14%, var(--merit-line));
+    border-radius: 12px;
+    color: var(--merit-blue);
+    display: flex;
+    height: 46px;
+    justify-content: center;
+    width: 46px;
+}
+
+.paper-avatar mat-icon {
+    font-size: 25px;
+    height: 25px;
+    width: 25px;
+}
+
+.paper-heading h3 {
+    color: var(--merit-ink);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.paper-heading p {
+    color: var(--merit-copy);
+    font-size: 12px;
+    margin: 0;
+}
+
+.paper-type {
+    background: color-mix(in srgb, var(--merit-mint) 20%, var(--merit-card));
+    border-radius: 999px;
+    color: var(--merit-ink);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 9px;
+}
+
+.paper-details {
+    padding: 14px 0 12px;
+}
+
+.paper-details > p {
+    color: var(--merit-copy);
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.paper-stats {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.paper-stat {
+    align-items: center;
+    background: color-mix(in srgb, var(--merit-blue) 6%, var(--merit-card));
+    border: 1px solid color-mix(in srgb, var(--merit-blue) 11%, var(--merit-line));
+    border-radius: 9px;
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 12px;
+}
+
+.paper-stat mat-icon {
+    color: var(--merit-blue);
+    flex: 0 0 auto;
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+}
+
+.paper-stat div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.paper-stat strong {
+    color: var(--merit-blue);
+    font-size: 13px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.paper-stat span {
+    color: var(--merit-copy);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.paper-actions {
+    border-top: 1px solid var(--merit-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0 0 !important;
+}
+
+.paper-actions button {
+    align-items: center;
+    display: inline-flex;
+    gap: 5px;
+    min-height: 36px !important;
+}
+
+.paper-actions button mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+}
+
+.empty-state {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.empty-state > mat-icon {
+    color: var(--merit-blue);
+    font-size: 44px;
+    height: 44px;
+    width: 44px;
+}
+
+.empty-state h3 {
+    margin: 12px 0 4px;
+}
+
+.empty-state p {
+    color: var(--merit-copy);
+    margin: 0 0 16px;
+}
+
+@media (max-width: 850px) {
+    .paper-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .library-toolbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .paper-card {
+        padding: 16px;
+    }
+
+    .paper-card__top {
+        grid-template-columns: 42px minmax(0, 1fr);
+    }
+
+    .paper-avatar {
+        height: 42px;
+        width: 42px;
+    }
+
+    .paper-type {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .paper-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .paper-stat {
+        padding: 9px;
+    }
+
+    .paper-actions button {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+    }
 }

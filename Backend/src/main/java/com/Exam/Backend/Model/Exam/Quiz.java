@@ -1,5 +1,6 @@
 package com.Exam.Backend.Model.Exam;
 
+import com.Exam.Backend.Model.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -32,6 +33,10 @@ public class Quiz {
     private String numberOfQuestions;
 
     private boolean active=false;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JsonIgnore
+    private User owner;
 
     @ManyToOne(fetch = FetchType.EAGER)
     private Category category;

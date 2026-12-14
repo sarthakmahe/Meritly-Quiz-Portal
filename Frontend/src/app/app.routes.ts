@@ -28,6 +28,7 @@ import { ViewQuestionPaperComponent } from './pages/admin/view-question-paper/vi
 import { ViewQuizResultsComponent } from './pages/admin/view-quiz-results/view-quiz-results.component';
 import { ViewAttemptedQuizResultComponent } from './pages/user/view-attempted-quiz-result/view-attempted-quiz-result.component';
 import { UpdateSubQuestionComponent } from './pages/admin/update-sub-question/update-sub-question.component';
+import { CreateAdministratorComponent } from './pages/admin/create-administrator/create-administrator.component';
 
 
 export const routes: Routes = [
@@ -68,6 +69,7 @@ export const routes: Routes = [
     {
         path:'adminDashboard',
         component:AdminDashboardComponent,
+        canActivate:[adminGuard],
        
         children:[
             {
@@ -77,6 +79,10 @@ export const routes: Routes = [
             {
                 path:'profile',
                 component:ProfileComponent
+            },
+            {
+                path:'create-administrator',
+                component:CreateAdministratorComponent
             },
             {
                 path:'categories',
@@ -146,8 +152,7 @@ export const routes: Routes = [
             }
             
 
-        ],
-        canActivate:[adminGuard]
+        ]
     },
     {
         path:'quiz-start/:qid',

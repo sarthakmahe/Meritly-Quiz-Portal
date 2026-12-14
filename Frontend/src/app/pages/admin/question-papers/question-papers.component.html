@@ -1,17 +1,103 @@
-<mat-card class="mat-card" *ngFor="let questionPaper of questionPapers">
-    <mat-card-header>
-      <mat-card-title>{{ questionPaper.collegeName }}</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p>Exam Type: {{ questionPaper.examType }}</p>
-      <p>Subject: {{ questionPaper.subjectCode }}</p>
-     
-    </mat-card-content>
-    <mat-card-actions>
-        <button  [routerLink]="'view-questionPaper-questions/' + questionPaper.qid"  mat-raised-button color="primary">Questions</button>
-        <button mat-raised-button color="primary" [routerLink]="'viewQuestionPaper/'+questionPaper.qid" style="margin-left: 7px;" >View</button>
-        <button mat-button color="primary" [routerLink]="'updateQuestionPaper/'+questionPaper.qid" style="margin-left: 7px;" >Update</button>
-        <button mat-button (click)="deleteQuestionPaper(questionPaper.qid)" color="warn" style="margin-left: 7px;" >Delete</button>
-    </mat-card-actions>
-  </mat-card>
-  
+<section class="paper-library">
+    <div class="library-toolbar">
+        <div>
+            <p class="library-eyebrow">QUESTION PAPER MANAGEMENT</p>
+            <h2>Manage papers</h2>
+            <span>{{ questionPapers.length }} {{ questionPapers.length === 1 ? 'paper' : 'papers' }} in your library</span>
+        </div>
+        <button mat-raised-button color="primary" routerLink="/adminDashboard/add-question-paper" class="add-paper-button">
+            <mat-icon>add</mat-icon>
+            Create paper
+        </button>
+    </div>
+
+    <div class="paper-grid">
+        <mat-card *ngFor="let questionPaper of questionPapers" class="paper-card">
+            <div class="paper-card__top">
+                <div class="paper-avatar" aria-hidden="true">
+                    <mat-icon>description</mat-icon>
+                </div>
+                <div class="paper-heading">
+                    <h3>{{ questionPaper.collegeName || questionPaper.institutionName || 'Question paper' }}</h3>
+                    <p>{{ questionPaper.institutionName || questionPaper.department }}</p>
+                </div>
+                <span class="paper-type">{{ questionPaper.examType || 'Assessment' }}</span>
+            </div>
+
+            <mat-card-content class="paper-details">
+                <p *ngIf="questionPaper.note || questionPaper.test">
+                    {{ questionPaper.note || questionPaper.test }}
+                </p>
+                <div class="paper-stats">
+                    <div class="paper-stat">
+                        <mat-icon>menu_book</mat-icon>
+                        <div>
+                            <strong>{{ questionPaper.subjectCode || 'Not set' }}</strong>
+                            <span>Subject code</span>
+                        </div>
+                    </div>
+                    <div class="paper-stat">
+                        <mat-icon>school</mat-icon>
+                        <div>
+                            <strong>{{ questionPaper.semester || 'Not set' }}</strong>
+                            <span>Semester</span>
+                        </div>
+                    </div>
+                    <div class="paper-stat">
+                        <mat-icon>workspace_premium</mat-icon>
+                        <div>
+                            <strong>{{ questionPaper.maxMarks }}</strong>
+                            <span>Max marks</span>
+                        </div>
+                    </div>
+                    <div class="paper-stat">
+                        <mat-icon>schedule</mat-icon>
+                        <div>
+                            <strong>{{ questionPaper.time || 'Not set' }}</strong>
+                            <span>Duration</span>
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions class="paper-actions">
+                <button
+                    [routerLink]="'view-questionPaper-questions/' + questionPaper.qid"
+                    mat-stroked-button
+                    color="primary">
+                    <mat-icon>quiz</mat-icon>
+                    Questions
+                </button>
+                <button
+                    mat-stroked-button
+                    color="primary"
+                    [routerLink]="'viewQuestionPaper/' + questionPaper.qid">
+                    <mat-icon>visibility</mat-icon>
+                    View
+                </button>
+                <button
+                    mat-flat-button
+                    color="primary"
+                    [routerLink]="'updateQuestionPaper/' + questionPaper.qid">
+                    <mat-icon>edit</mat-icon>
+                    Update
+                </button>
+                <button
+                    mat-raised-button
+                    color="warn"
+                    class="delete-button"
+                    (click)="deleteQuestionPaper(questionPaper.qid)">
+                    <mat-icon>delete</mat-icon>
+                    Delete
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+    <mat-card *ngIf="questionPapers.length === 0" class="empty-state">
+        <mat-icon>description</mat-icon>
+        <h3>No question papers yet</h3>
+        <p>Create a paper to organize exam questions and marks.</p>
+        <button mat-raised-button color="primary" routerLink="/adminDashboard/add-question-paper">Create paper</button>
+    </mat-card>
+</section>

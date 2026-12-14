@@ -2,9 +2,13 @@ package com.Exam.Backend.Controller.questionPaper;
 
 import com.Exam.Backend.Model.questionPaper.QuestionPaper;
 import com.Exam.Backend.Service.questionPaper.questionPaperService;
+import com.Exam.Backend.Model.User;
+import com.Exam.Backend.Repository.questionPaper.questionPaperRepository;
+import com.Exam.Backend.Repository.userRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.security.Principal;
 
 @RestController
 @RequestMapping("/questionPaper")
@@ -14,8 +18,15 @@ public class questionPaperController {
     @Autowired
     private questionPaperService questionPaperService;
 
+    @Autowired
+    private questionPaperRepository questionPaperRepository;
+
+    @Autowired
+    private userRepository userRepository;
+
     @PostMapping("/add")
-    public QuestionPaper addQuestionPaper(@RequestBody QuestionPaper questionPaper) {
+    public QuestionPaper addQuestionPaper(@RequestBody QuestionPaper questionPaper, Principal principal) {
+        questionPaper.setOwner(this.userRepository.findByUsername(principal.getName()));
         return questionPaperService.addQuestionPaper(questionPaper);
     }
 
@@ -25,7 +36,13 @@ public class questionPaperController {
     }
 
     @GetMapping("/getAll")
-    public List<QuestionPaper> getAllQuestionPapers() {
+    public List<QuestionPaper> getAllQuestionPapers(Principal principal) {
+        User user=this.userRepository.findByUsername(principal.getName());
+        boolean admin=user.getAuthorities().stream()
+                .anyMatch(authority -> "ADMIN".equals(authority.getAuthority()));
+        if(admin){
+            return questionPaperRepository.findByOwner(user);
+        }
         return questionPaperService.getAllQuestionPapers();
     }
 

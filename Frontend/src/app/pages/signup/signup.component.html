@@ -17,6 +17,19 @@
                         <p>A few details and you are ready to begin.</p>
                     </header>
                     <form (ngSubmit)="formSubmit()" novalidate>
+                        <fieldset class="account-type">
+                            <legend>Create account as</legend>
+                            <label>
+                                <input type="radio" name="accountType" value="STUDENT"
+                                    [(ngModel)]="user.accountType">
+                                <span><strong>Student</strong><small>Take quizzes and view results</small></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="accountType" value="ADMINISTRATOR"
+                                    [(ngModel)]="user.accountType">
+                                <span><strong>Administrator</strong><small>Available as the first administrator</small></span>
+                            </label>
+                        </fieldset>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Username (3–20 characters)</mat-label>
                             <input required minlength="3" maxlength="20" pattern="[a-zA-Z0-9]+" 

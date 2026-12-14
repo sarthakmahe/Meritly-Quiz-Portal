@@ -22,46 +22,7 @@ import Swal from 'sweetalert2';
 })
 export class QuestionPapersComponent implements OnInit {
 
-  questionPapers: QuestionPaper[] = [
-    {
-      qid: 0,
-      collegeName: "",
-      institutionName: "",
-      department: "",
-      examType: "",
-      semester: "",
-      test: "",
-      subjectCode: "",
-      faculty: "",
-      time: "",
-      note: "",
-      maxMarks: 0,
-      questions: [
-        {
-          qid: 0,
-          marks: 0,
-          co: "",
-          btl: "",
-          questionContent: "",
-          questionPaper:{
-            qid: 0,
-            collegeName: '',
-            institutionName: '',
-            department: '',
-            examType: '',
-            semester: '',
-            test: '',
-            subjectCode: '',
-            faculty: '',
-            time: '',
-            note: '',
-            maxMarks: 0,
-            questions: []
-          }
-        }
-      ]
-    }
-  ];
+  questionPapers: QuestionPaper[] = [];
 
   constructor(private questionPaperService: QuestionPaperService) { }
 

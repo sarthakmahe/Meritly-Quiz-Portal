@@ -47,10 +47,14 @@ export class ViewQuizComponent implements OnInit{
 
     Swal.fire({
       icon:"info",
-      text:"Are you sure ?",
+      text:"Are you sure you want to delete this quiz?",
       confirmButtonText:"Delete",
       showCancelButton:true
     }).then((result)=>{
+      if (!result.isConfirmed) {
+        return;
+      }
+
       this.quizService.deleteQuiz(qid)
       .subscribe((data) => {
        this.quizzes= this.quizzes.filter((quiz)=>quiz.qid!=qid);

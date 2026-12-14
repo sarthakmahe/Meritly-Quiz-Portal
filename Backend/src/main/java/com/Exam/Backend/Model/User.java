@@ -34,6 +34,9 @@ public class User implements UserDetails {
     private boolean enabled=true;
     private String profile;
 
+    @Transient
+    private String accountType;
+
     @OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER,mappedBy = "user")
     @JsonIgnore
     private Set<userRole> userRoles=new HashSet<>();

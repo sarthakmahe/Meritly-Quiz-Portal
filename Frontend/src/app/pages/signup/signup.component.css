@@ -178,5 +178,43 @@
 }
 
 mat-form-field{
-    padding-left: 55px;
 }
+
+.account-type {
+  border: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.account-type legend {
+  color: #17213f;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.account-type label {
+  align-items: flex-start;
+  border: 1px solid #dfe4ee;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+}
+
+.account-type label:has(input:checked) {
+  background: #f4f6ff;
+  border-color: #365cff;
+}
+
+.account-type span {
+  display: grid;
+  gap: 3px;
+}
+
+.account-type strong { font-size: 13px; }
+.account-type small { color: #66718a; font-size: 11px; line-height: 1.35; }

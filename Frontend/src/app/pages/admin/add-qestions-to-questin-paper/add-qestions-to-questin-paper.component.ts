@@ -9,7 +9,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { QuestionsService } from '../../../services/questions.service';
-import { SubQuestionService } from '../../../services/sub-question.service';
+import Swal from 'sweetalert2';
 
 
 @Component({
@@ -31,24 +31,13 @@ export class AddQestionsToQuestinPaperComponent implements OnInit{
     questionContent: '',
     questionPaper: {
       qid: 0
-    },
-    subQuestions: [{
-      qid:'',
-      questionContent:'',
-      co:'',
-      btl:'',
-      marks:'',
-      parentQuestion:{
-        qid:''
-      }
-    }] 
+    }
   };
 
   constructor(
     private route: ActivatedRoute,
     private questionsService: QuestionsService,
-    private router:Router,
-    private subQuestionService:SubQuestionService
+    private router:Router
   ) {}
 
   ngOnInit(): void {
@@ -58,44 +47,14 @@ export class AddQestionsToQuestinPaperComponent implements OnInit{
 
   addQuestion() {
     this.question.questionPaper.qid = this.questionPaperId;
-
-    this.questionsService.addQuestion(this.question).subscribe(
-      (data) => {
-        console.log('Question added successfully:', data);
-        this.addSubQuestions(data.qid);
+    this.questionsService.addQuestion(this.question).subscribe({
+      next: () => {
         this.router.navigate(['/adminDashboard/questionPapers/viewQuestionPaper', this.questionPaperId]);
       },
-      
-      (error) => {
+      error: (error) => {
         console.error('Error adding question:', error);
-        
+        Swal.fire('Error', 'Question could not be added to the paper.', 'error');
       }
-    );
-  }
-  addSubQuestions(questionId: number) {
-   
-    this.question.subQuestions.forEach((subQuestion: any) => {
-      subQuestion.parentQuestion = { qid: questionId };
-      this.subQuestionService.addSubQuestion(subQuestion).subscribe(
-        (data) => {
-          console.log('Sub-question added successfully:', data);
-        },
-        (error) => {
-          console.error('Error adding sub-question:', error);
-        }
-      );
-    });
-
-    this.router.navigate(['/adminDashboard/questionPapers/viewQuestionPaper', this.questionPaperId]);
-  }
-
-  addSubQuestion() {
-
-    this.question.subQuestions.push({
-      marks: 0,
-      co: '',
-      btl: '',
-      questionContent: ''
     });
   }
 }
