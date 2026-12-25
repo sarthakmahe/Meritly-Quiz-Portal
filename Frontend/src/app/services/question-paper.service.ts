@@ -2,13 +2,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { QuestionPaper } from '../model/question-paper.model';
 import { Observable } from 'rxjs';
-
+import baseUrl from './helper';
 @Injectable({
   providedIn: 'root'
 })
 export class QuestionPaperService {
 
-  private baseUrl = 'http://localhost:8080/questionPaper'; 
+ private baseUrl = `${baseUrl}/questionPaper`;
 
   constructor(private http: HttpClient) { }
 

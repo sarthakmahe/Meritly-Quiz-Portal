@@ -1,12 +1,12 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-
+import baseUrl from './helper';
 @Injectable({
   providedIn: 'root'
 })
 export class SubQuestionService {
-  private baseUrl = 'http://localhost:8080/subQuestions';
+private baseUrl = `${baseUrl}/subQuestions`;
 
   constructor(private http: HttpClient) { }
 
