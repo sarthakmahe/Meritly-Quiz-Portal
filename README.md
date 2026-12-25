@@ -52,7 +52,7 @@ Configure your MySQL database in:
 Create the required database in MySQL:
 
 ```sql
-CREATE DATABASE eduQuiz;
+CREATE DATABASE Meritly;
 ```
 
 Build and run the Spring Boot application:
