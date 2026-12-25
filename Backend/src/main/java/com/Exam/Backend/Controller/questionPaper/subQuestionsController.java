@@ -14,7 +14,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/subQuestions")
-@CrossOrigin(origins = "http://localhost:4200")
 public class subQuestionsController {
 
     @Autowired

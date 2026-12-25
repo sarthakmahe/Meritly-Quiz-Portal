@@ -34,7 +34,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
         String requestHeader = request.getHeader("Authorization");
-        logger.info(" {} {} Header :  {}", request.getMethod(), request.getRequestURI(), requestHeader);
         String username = null;
         String token = null;
         if (requestHeader != null && requestHeader.regionMatches(true, 0, "Bearer ", 0, 7)) {

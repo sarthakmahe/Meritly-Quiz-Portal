@@ -11,7 +11,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/quizResult")
-@CrossOrigin(origins = "http://localhost:4200")
 public class quizResultController {
 
     @Autowired

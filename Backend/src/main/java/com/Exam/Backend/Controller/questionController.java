@@ -16,7 +16,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/question")
-@CrossOrigin(origins = "http://localhost:4200")
 public class questionController {
 
     @Autowired

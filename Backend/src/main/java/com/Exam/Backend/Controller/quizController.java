@@ -16,7 +16,6 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/quiz")
-@CrossOrigin(origins = "http://localhost:4200")
 public class quizController {
 
     @Autowired
