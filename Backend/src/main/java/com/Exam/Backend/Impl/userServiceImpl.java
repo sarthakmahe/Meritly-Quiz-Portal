@@ -19,6 +19,9 @@ public class userServiceImpl implements userService {
 
     @Override
     public User createUser(User user, Set<userRole> userRoles) throws Exception {
+        if (user.getUsername() != null) {
+            user.setUsername(user.getUsername().trim());
+        }
         User localUser=userRepository.findByUsername(user.getUsername());
         if(localUser!=null){
             System.out.println("User is already present!");

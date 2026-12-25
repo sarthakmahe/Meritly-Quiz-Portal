@@ -16,9 +16,12 @@ export class LoginService {
   }
 
 
-  public tokenGeneration(loginDetails:any){
-
-    return this.http.post(`${baseUrl}/auth/login`,loginDetails);
+  public tokenGeneration(loginDetails: { username: string; password: string }){
+    const credentials = {
+      username: loginDetails.username.trim(),
+      password: loginDetails.password
+    };
+    return this.http.post(`${baseUrl}/auth/login`,credentials);
   }
 
   public tokenInLocalStorage(token:any){

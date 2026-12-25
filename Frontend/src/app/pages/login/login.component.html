@@ -22,7 +22,15 @@
                         <label class="login-role-option">
                             <input type="radio" name="loginAs" value="STUDENT"
                                 [(ngModel)]="loginDetails.loginAs">
-                            <span>
+                            <span class="role-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m3 9 9-5 9 5-9 5-9-5Z"></path>
+                                    <path d="M7 11.2V16c3.1 2.2 6.9 2.2 10 0v-4.8"></path>
+                                    <path d="M21 9v6"></path>
+                                </svg>
+                            </span>
+                            <span class="role-copy">
                                 <strong>Student</strong>
                                 <small>Take quizzes and view results</small>
                             </span>
@@ -30,7 +38,14 @@
                         <label class="login-role-option">
                             <input type="radio" name="loginAs" value="TEACHER"
                                 [(ngModel)]="loginDetails.loginAs">
-                            <span>
+                            <span class="role-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                                    <path d="M8 21h8M12 17v4M7 9h4M7 12h7"></path>
+                                </svg>
+                            </span>
+                            <span class="role-copy">
                                 <strong>Teacher</strong>
                                 <small>Manage quizzes and assessments</small>
                             </span>

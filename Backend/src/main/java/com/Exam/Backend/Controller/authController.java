@@ -17,6 +17,7 @@ import com.Exam.Backend.Service.userDetailsService;
 import com.Exam.Backend.Repository.*;
 
 import java.security.Principal;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
@@ -43,13 +44,10 @@ public class authController {
 
     @PostMapping("/login")
     public ResponseEntity<jwtResponse> login(@RequestBody jwtRequest request) {
+        String username = request.getUsername().trim();
+        this.doAuthenticate(username, request.getPassword());
 
-
-
-        this.doAuthenticate(request.getUsername(), request.getPassword());
-
-
-        UserDetails userDetails = userDetailsService.loadUserByUsername(request.getUsername());
+        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
         String token = this.jwtHelper.generateToken(userDetails);
 
         jwtResponse response = jwtResponse.builder()
@@ -73,8 +71,9 @@ public class authController {
     }
 
     @ExceptionHandler(BadCredentialsException.class)
-    public String exceptionHandler() {
-        return "Credentials Invalid !!";
+    public ResponseEntity<Map<String, String>> exceptionHandler() {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("message", "Invalid username or password."));
     }
 
 

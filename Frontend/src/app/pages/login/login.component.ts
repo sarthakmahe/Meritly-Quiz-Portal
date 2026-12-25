@@ -72,9 +72,12 @@ export class LoginComponent {
   },
   
   (error)=>{
-    console.log("error occured !!");
-    console.log(error);
-    this.snackBar.open("Invalid Credentials!!",'',{
+    const message = error.status === 0
+      ? 'Unable to reach the server. Please try again.'
+      : error.status === 401
+        ? 'Invalid username or password.'
+        : 'Unable to sign in right now. Please try again.';
+    this.snackBar.open(message,'',{
       duration:3000
     })
   }

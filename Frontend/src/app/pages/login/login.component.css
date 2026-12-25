@@ -120,8 +120,8 @@
 .login-role {
   border: 0;
   display: grid;
-  gap: 10px;
-  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 0 18px;
   padding: 0;
 }
@@ -130,27 +130,69 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 10px;
+  grid-column: 1 / -1;
+  margin-bottom: -2px;
 }
 
 .login-role-option {
-  align-items: flex-start;
+  align-items: center;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
-  display: flex;
-  gap: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 16px 36px minmax(0, 1fr);
+  min-height: 82px;
   padding: 12px;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .login-role-option:has(input:checked) {
   border-color: #365cff;
   background: #f4f6ff;
+  box-shadow: 0 0 0 2px rgba(54, 92, 255, 0.1);
 }
 
-.login-role-option span {
+.login-role-option:hover {
+  border-color: #9aabf5;
+}
+
+.login-role-option:focus-within {
+  outline: 3px solid rgba(54, 92, 255, 0.2);
+  outline-offset: 2px;
+}
+
+.login-role-option input {
+  accent-color: #365cff;
+  margin: 0;
+}
+
+.role-icon {
+  align-items: center;
+  background: #eef2ff;
+  border-radius: 10px;
+  color: #365cff;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  transition: background-color 160ms ease, color 160ms ease;
+  width: 36px;
+}
+
+.role-icon svg {
+  height: 20px;
+  width: 20px;
+}
+
+.login-role-option:has(input:checked) .role-icon {
+  background: #365cff;
+  color: #fff;
+}
+
+.role-copy {
   display: grid;
-  gap: 3px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .login-role-option strong {
@@ -160,7 +202,7 @@
 .login-role-option small {
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .auth-actions {
@@ -229,6 +271,15 @@
   }
 }
 
+@media (max-width: 480px) {
+  .login-role {
+    grid-template-columns: 1fr;
+  }
+
+  .login-role-option {
+    min-height: 72px;
+  }
+}
 
 mat-form-field {
   padding-left: 0;
