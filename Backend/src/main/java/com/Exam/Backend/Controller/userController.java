@@ -7,16 +7,25 @@ import com.Exam.Backend.Model.userRole;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 import com.Exam.Backend.Service.*;
 import com.Exam.Backend.Repository.userRepository;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @RestController
 @RequestMapping("/user")
 public class userController {
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> handleAccountError(ResponseStatusException error) {
+        return ResponseEntity.status(error.getStatusCode()).body(Map.of("message", error.getReason()));
+    }
 
     @Autowired
     private userService userService;
@@ -40,7 +49,7 @@ public class userController {
 
         if(wantsAdmin){
             if(hasAdmin){
-                throw new Exception("Administrator accounts must be created by an existing administrator.");
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "An administrator account already exists. Sign in as a teacher and create additional administrators from the dashboard.");
             }
             role.setRoleName("ADMIN");
             role.setRoleId(11L);

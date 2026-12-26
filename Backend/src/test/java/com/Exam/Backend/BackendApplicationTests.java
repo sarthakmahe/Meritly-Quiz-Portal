@@ -55,6 +55,25 @@ class BackendApplicationTests {
     }
 
     @Test
+    @Transactional
+    void signupExplainsExistingAdministratorAndDuplicateUsername(@Autowired MockMvc mvc) throws Exception {
+        User administrator = new User();
+        administrator.setUsername("existing-administrator");
+        administrator.setPassword("test-password");
+        userController.createAdmin(administrator);
+
+        mvc.perform(post("/user/").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"second-admin\",\"password\":\"test-password\",\"accountType\":\"ADMINISTRATOR\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("administrator account already exists")));
+
+        mvc.perform(post("/user/").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"existing-administrator\",\"password\":\"test-password\",\"accountType\":\"STUDENT\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("username is already in use")));
+    }
+
+    @Test
     void studentCanSignUpLogInAndLoadProfile(@Autowired MockMvc mvc, @Autowired ObjectMapper json) throws Exception {
         String origin = "http://localhost:4200";
         mvc.perform(options("/auth/login").header("Origin", origin))

@@ -5,6 +5,8 @@ import com.Exam.Backend.Service.*;
 import com.Exam.Backend.Repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +27,7 @@ public class userServiceImpl implements userService {
         User localUser=userRepository.findByUsername(user.getUsername());
         if(localUser!=null){
             System.out.println("User is already present!");
-            throw new Exception("User is already present!");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This username is already in use. Please choose another username.");
         }else{
             for(userRole userRole:userRoles){
                 roleRepository.save(userRole.getRole());

@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, switchMap, timeout } from 'rxjs';
 import { AUTH_TIMEOUT_MS, authErrorMessage, prepareAuthServer } from '../../services/auth-request';
@@ -57,7 +58,9 @@ export class SignupComponent {
     ).subscribe({
       next: () => Swal.fire('Account created', 'You can now sign in.', 'success'),
       error: error => {
-        this.errorMessage = authErrorMessage(error, 'Unable to create your account. Please check your details and try again.');
+        const conflictMessage = error instanceof HttpErrorResponse && error.status === 409
+          && typeof error.error?.message === 'string' ? error.error.message : null;
+        this.errorMessage = conflictMessage || authErrorMessage(error, 'Unable to create your account. Please check your details and try again.');
       }
     });
   }
