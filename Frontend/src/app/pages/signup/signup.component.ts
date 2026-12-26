@@ -1,4 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize, switchMap, timeout } from 'rxjs';
+import { AUTH_TIMEOUT_MS, authErrorMessage, prepareAuthServer } from '../../services/auth-request';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
@@ -6,7 +9,6 @@ import {MatButtonModule} from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../services/user.service';
-import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import Swal from 'sweetalert2';
 import {MatCardModule} from '@angular/material/card';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
@@ -14,12 +16,16 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [MatInputModule,MatFormFieldModule,MatIconModule,MatButtonModule,FormsModule,CommonModule,MatSnackBarModule,MatCardModule,NavbarComponent],
+  imports: [MatInputModule,MatFormFieldModule,MatIconModule,MatButtonModule,FormsModule,CommonModule,MatCardModule,NavbarComponent],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.css'
 })
-export class SignupComponent implements OnInit{
-  constructor(private usrService:UserService,private snack:MatSnackBar){}
+export class SignupComponent {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly ready$ = prepareAuthServer();
+  pending = false;
+  errorMessage = '';
+  constructor(private usrService:UserService){}
 
   public user={
     username:'',
@@ -31,25 +37,28 @@ export class SignupComponent implements OnInit{
     accountType:'STUDENT'
   };
 
-  ngOnInit(): void {
-     
-  }
-  formSubmit(){
-    if(this.user.username==null || this.user.username==''){
-        this.snack.open("Username is required","OK",{
-          duration:2000
-        });
+  formSubmit(invalid: boolean | null = false){
+    if (this.pending) return;
+    if (!this.user.username?.trim()) {
+      this.errorMessage = 'Username is required.';
+      return;
     }
-    this.usrService.addUser(this.user).subscribe(
-      (data:any)=>{
-      Swal.fire("SuccesFully added user "+data.username);
-
-      },
-      (error)=>{
-       this.snack.open("Something is wrong! ","OK",{
-        duration:2000
-       })
+    if (invalid) {
+      this.errorMessage = 'Please check the highlighted fields before creating your account.';
+      return;
+    }
+    this.errorMessage = '';
+    this.pending = true;
+    const signup$ = this.usrService.addUser({ ...this.user }).pipe(timeout(AUTH_TIMEOUT_MS));
+    this.ready$.pipe(
+      switchMap(() => signup$),
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.pending = false)
+    ).subscribe({
+      next: () => Swal.fire('Account created', 'You can now sign in.', 'success'),
+      error: error => {
+        this.errorMessage = authErrorMessage(error, 'Unable to create your account. Please check your details and try again.');
       }
-    );
+    });
   }
 }

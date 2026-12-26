@@ -12,6 +12,10 @@ import com.Exam.Backend.Model.jwtResponse;
 import com.Exam.Backend.Repository.questionPaper.questionPaperRepository;
 import com.Exam.Backend.Repository.questionPaper.subQuestionRepository;
 import com.Exam.Backend.Service.questionPaper.parentQuestionService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.http.ResponseEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,8 +27,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 @ActiveProfiles("test")
 class BackendApplicationTests {
 
@@ -45,6 +52,36 @@ class BackendApplicationTests {
 
     @Test
     void contextLoads() {
+    }
+
+    @Test
+    void studentCanSignUpLogInAndLoadProfile(@Autowired MockMvc mvc, @Autowired ObjectMapper json) throws Exception {
+        String origin = "http://localhost:4200";
+        mvc.perform(options("/auth/login").header("Origin", origin))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", origin));
+
+        mvc.perform(post("/user/").header("Origin", origin).contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"username":"student01","password":"test-password","accountType":"STUDENT"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("student01"));
+
+        String response = mvc.perform(post("/auth/login").header("Origin", origin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"username":"student01","password":"test-password"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").isNotEmpty())
+                .andReturn().getResponse().getContentAsString();
+        String token = json.readTree(response).get("token").asText();
+
+        mvc.perform(get("/auth/currentUser").header("Origin", origin).header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("student01"))
+                .andExpect(jsonPath("$.authorities[0].authority").value("NORMAL"));
     }
 
     @Test

@@ -16,8 +16,8 @@
                         <h2>Join Meritly</h2>
                         <p>A few details and you are ready to begin.</p>
                     </header>
-                    <form (ngSubmit)="formSubmit()" novalidate>
-                        <fieldset class="account-type">
+                    <form #signup="ngForm" (ngSubmit)="formSubmit(signup.invalid)" (reset)="errorMessage = ''" novalidate>
+                        <fieldset class="account-type" [disabled]="pending">
                             <legend>Create account as</legend>
                             <label>
                                 <input type="radio" name="accountType" value="STUDENT"
@@ -33,37 +33,39 @@
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Username (3–20 characters)</mat-label>
                             <input required minlength="3" maxlength="20" pattern="[a-zA-Z0-9]+" 
-                                name="username" [(ngModel)]="user.username" matInput placeholder="Enter username">
+                                name="username" [readonly]="pending" [(ngModel)]="user.username" matInput placeholder="Enter username">
                         </mat-form-field>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>First name (2–20 characters)</mat-label>
                             <input required minlength="2" maxlength="20" pattern="[a-zA-Z]+" 
-                                name="firstname" [(ngModel)]="user.firstName" matInput placeholder="Enter first name">
+                                name="firstname" [readonly]="pending" [(ngModel)]="user.firstName" matInput placeholder="Enter first name">
                         </mat-form-field>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Last name (2–20 characters)</mat-label>
                             <input required minlength="2" maxlength="20" pattern="[a-zA-Z]+" 
-                                name="lastname" [(ngModel)]="user.lastName" matInput placeholder="Enter last name">
+                                name="lastname" [readonly]="pending" [(ngModel)]="user.lastName" matInput placeholder="Enter last name">
                         </mat-form-field>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Email address</mat-label>
                             <input required type="email" 
-                                name="email" [(ngModel)]="user.email" matInput placeholder="you@example.com">
+                                name="email" [readonly]="pending" [(ngModel)]="user.email" matInput placeholder="you@example.com">
                         </mat-form-field>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Phone number (10 digits)</mat-label>
                             <input required name="phone" type="tel" pattern="[0-9]{10}"
-                                [(ngModel)]="user.phone" matInput placeholder="Enter phone number">
+                                [readonly]="pending" [(ngModel)]="user.phone" matInput placeholder="Enter phone number">
                         </mat-form-field>
                         <mat-form-field class="full-width" appearance="outline">
                             <mat-label>Password (at least 6 characters)</mat-label>
                             <input required minlength="6" 
-                                name="password" [(ngModel)]="user.password" type="password" matInput placeholder="Create password">
+                                name="password" [readonly]="pending" [(ngModel)]="user.password" type="password" matInput placeholder="Create password">
                         </mat-form-field>
                         <div class="auth-actions">
-                            <button type="submit" class="auth-submit" mat-raised-button color="primary">Create account</button>
-                            <button type="reset" class="auth-reset" mat-raised-button color="warn">Clear</button>
+                            <button type="submit" class="auth-submit" mat-raised-button color="primary" [disabled]="pending">{{ pending ? 'Creating account…' : 'Create account' }}</button>
+                            <button type="reset" class="auth-reset" mat-raised-button color="warn" [disabled]="pending">Clear</button>
                         </div>
+                        <p *ngIf="pending" role="status" class="mt-3">Waiting for the server. After inactivity, startup can take about two minutes.</p>
+                        <p *ngIf="errorMessage" role="alert" class="mt-3 text-danger">{{ errorMessage }}</p>
                     </form>
                     <p class="auth-footnote">Already registered? Sign in from the navigation above.</p>
                 </mat-card>

@@ -13,7 +13,7 @@ import { ThemeService } from './services/theme.service';
     selector: 'app-root',
     standalone: true,
     templateUrl: './app.component.html',
-    styleUrl: './app.component.scss',
+    styleUrl: './app.component.css',
     imports: [CommonModule, RouterOutlet, MatButtonModule, MatInputModule,
        MatFormFieldModule, FormsModule, HttpClientModule,NgHttpLoaderModule
       ],
