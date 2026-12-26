@@ -7,11 +7,9 @@ import com.Exam.Backend.Model.userRole;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.server.ResponseStatusException;
 import com.Exam.Backend.Service.*;
-import com.Exam.Backend.Repository.userRepository;
 
 import java.util.HashSet;
 import java.util.List;
@@ -33,9 +31,6 @@ public class userController {
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
-    @Autowired
-    private userRepository userRepository;
-
     @PostMapping("/")
     public User createUser(@RequestBody User user) throws Exception {
         user.setPassword(this.bCryptPasswordEncoder.encode(user.getPassword()));
@@ -43,14 +38,7 @@ public class userController {
         Role role=new Role();
 
         boolean wantsAdmin="ADMINISTRATOR".equalsIgnoreCase(user.getAccountType());
-        boolean hasAdmin=this.userRepository.findAll().stream()
-                .anyMatch(existingUser -> existingUser.getAuthorities().stream()
-                        .anyMatch(authority -> "ADMIN".equals(authority.getAuthority())));
-
         if(wantsAdmin){
-            if(hasAdmin){
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "An administrator account already exists. Sign in as a teacher and create additional administrators from the dashboard.");
-            }
             role.setRoleName("ADMIN");
             role.setRoleId(11L);
         }else{

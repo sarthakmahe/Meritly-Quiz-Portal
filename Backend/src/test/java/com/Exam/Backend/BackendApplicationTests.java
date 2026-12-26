@@ -56,7 +56,7 @@ class BackendApplicationTests {
 
     @Test
     @Transactional
-    void signupExplainsExistingAdministratorAndDuplicateUsername(@Autowired MockMvc mvc) throws Exception {
+    void administratorsCanSignUpAfterAnotherAdministratorExists(@Autowired MockMvc mvc, @Autowired ObjectMapper json) throws Exception {
         User administrator = new User();
         administrator.setUsername("existing-administrator");
         administrator.setPassword("test-password");
@@ -64,8 +64,15 @@ class BackendApplicationTests {
 
         mvc.perform(post("/user/").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"second-admin\",\"password\":\"test-password\",\"accountType\":\"ADMINISTRATOR\"}"))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("administrator account already exists")));
+                .andExpect(status().isOk());
+
+        String login = mvc.perform(post("/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"second-admin\",\"password\":\"test-password\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String token = json.readTree(login).get("token").asText();
+        mvc.perform(get("/auth/currentUser").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authorities[0].authority").value("ADMIN"));
 
         mvc.perform(post("/user/").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"existing-administrator\",\"password\":\"test-password\",\"accountType\":\"STUDENT\"}"))

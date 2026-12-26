@@ -177,44 +177,60 @@
   }
 }
 
-mat-form-field{
-}
-
 .account-type {
   border: 0;
   display: grid;
-  gap: 10px;
-  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 0 18px;
   padding: 0;
 }
 
 .account-type legend {
-  color: #17213f;
+  color: var(--ink);
+  float: none;
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 10px;
+  grid-column: 1 / -1;
+  margin-bottom: -2px;
+  width: 100%;
 }
 
-.account-type label {
-  align-items: flex-start;
-  border: 1px solid #dfe4ee;
-  border-radius: 10px;
+.account-type-option {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   cursor: pointer;
-  display: flex;
-  gap: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 16px 36px minmax(0, 1fr);
+  min-height: 82px;
   padding: 12px;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.account-type label:has(input:checked) {
+.account-type-option:has(input:checked) {
   background: #f4f6ff;
   border-color: #365cff;
+  box-shadow: 0 0 0 2px rgba(54, 92, 255, 0.1);
 }
 
-.account-type span {
+.account-type-option:hover { border-color: #9aabf5; }
+.account-type-option:focus-within { outline: 3px solid rgba(54, 92, 255, 0.2); outline-offset: 2px; }
+.account-type-option input { accent-color: #365cff; margin: 0; }
+.role-icon { align-items: center; background: #eef2ff; border-radius: 10px; color: #365cff; display: flex; height: 36px; justify-content: center; width: 36px; }
+.role-icon svg { height: 20px; width: 20px; }
+.account-type-option:has(input:checked) .role-icon { background: #365cff; color: #fff; }
+.role-copy {
   display: grid;
-  gap: 3px;
+  gap: 4px;
+  min-width: 0;
 }
 
-.account-type strong { font-size: 13px; }
-.account-type small { color: #66718a; font-size: 11px; line-height: 1.35; }
+.account-type strong { font-size: 13px; overflow-wrap: anywhere; }
+.account-type small { color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+@media (max-width: 480px) {
+  .account-type { grid-template-columns: 1fr; }
+  .account-type-option { min-height: 72px; }
+}
