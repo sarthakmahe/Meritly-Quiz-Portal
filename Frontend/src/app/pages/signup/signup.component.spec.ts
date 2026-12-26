@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { AUTH_TIMEOUT_MS, STARTUP_TIMEOUT_MS } from '../../services/auth-request';
+import { AUTH_TIMEOUT_MS, STARTUP_TIMEOUT_MS, AuthReadinessService } from '../../services/auth-request';
 import baseUrl from '../../services/helper';
 
 import { SignupComponent } from './signup.component';
@@ -32,6 +32,19 @@ describe('SignupComponent', () => {
   afterEach(() => http.verify());
 
   const probe = { method: 'OPTIONS', url: `${baseUrl}/auth/login` };
+
+  it('shares the startup check begun when the site opened', fakeAsync(() => {
+    TestBed.inject(AuthReadinessService).ready$.subscribe();
+    const startup = http.expectOne(probe);
+    openForm();
+    component.formSubmit();
+    http.expectNone(probe);
+    startup.flush(null);
+    http.expectOne({ method: 'POST', url: `${baseUrl}/user/` })
+      .flush(null, { status: 409, statusText: 'Conflict' });
+    tick(60_000);
+    expect(component.pending).toBeFalse();
+  }));
 
   it('reports connection failures and prevents duplicate submissions', () => {
     openForm();

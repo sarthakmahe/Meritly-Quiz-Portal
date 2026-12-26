@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject, TimeoutError, retry, share, throwError, timeout, timer } from 'rxjs';
 import baseUrl from './helper';
@@ -9,8 +9,10 @@ export const STARTUP_TIMEOUT_MS = 165_000;
 
 // A cold Render instance can take almost two minutes to start. Only retry
 // OPTIONS. Replaying a signup POST after a lost response could create duplicates.
-export function prepareAuthServer() {
-  const ready$ = inject(HttpClient).options(`${baseUrl}/auth/login`).pipe(
+@Injectable({ providedIn: 'root' })
+export class AuthReadinessService {
+  private readonly http = inject(HttpClient);
+  readonly ready$ = this.http.options(`${baseUrl}/auth/login`).pipe(
     timeout(15_000),
     retry({
       delay: error => error instanceof TimeoutError || error.status === 0 || error.status >= 500
@@ -24,7 +26,11 @@ export function prepareAuthServer() {
     })
   );
 
-  // Start while the form is being filled. A submission shares this same check.
+}
+
+export function prepareAuthServer() {
+  const ready$ = inject(AuthReadinessService).ready$;
+  // Begin at site load and share the check with login and signup.
   ready$.pipe(takeUntilDestroyed()).subscribe({ error: () => {} });
   return ready$;
 }

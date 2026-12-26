@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { NgHttpLoaderModule } from 'ng-http-loader';
 import { ThemeService } from './services/theme.service';
+import { prepareAuthServer } from './services/auth-request';
 
 @Component({
     selector: 'app-root',
@@ -19,6 +20,7 @@ import { ThemeService } from './services/theme.service';
       ],
 })
 export class AppComponent {
+  private readonly ready$ = prepareAuthServer();
   title = 'frontend';
   themeService:ThemeService=inject(ThemeService);
 }
